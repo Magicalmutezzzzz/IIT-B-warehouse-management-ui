@@ -39,3 +39,7 @@ All roles can view the floor and shuttle. Technicians/admins can load and unload
 
 See [DESIGN.md](./DESIGN.md) for workflow/data decisions and [AI_USAGE.md](./AI_USAGE.md) for the actual assisted-development record. Before submission, add the final 40-character commit SHAs and verified deployed HTTPS URLs, and record any limitations honestly.
 
+## Render deployment
+
+`render.yaml` defines a static-site build. Set `VITE_API_BASE_URL` to the verified HTTPS API URL before deploying; it is baked into the production build. Deploy the API first, then set its final static-site URL as the API service's `CORS_ALLOWED_ORIGINS` value and redeploy the API if needed.
+
