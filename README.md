@@ -390,14 +390,18 @@ playwright-report/results.json
 
 ### Recorded Verification Results
 
-The following results were recorded during local verification on 1 December 2026:
+### Verified Test Results
 
-| Test Suite | Result |
+The following tests were executed successfully during local verification on 1 December 2026.
+
+| Test Suite | Execution Result |
 |---|---|
-| Playwright Chromium E2E | 1 test passed |
-| Django warehouse API tests | 2 tests passed |
+| Playwright Chromium End-to-End | 1 test passed |
+| Django Warehouse API Regression Tests | 2 tests passed |
 
-The candidate-authored Playwright workflow covers:
+**Playwright End-to-End Coverage**
+
+The candidate-authored Playwright test successfully verified the following technician workflow:
 
 1. Technician login.
 2. Pallet loading.
@@ -405,13 +409,22 @@ The candidate-authored Playwright workflow covers:
 4. Pallet inspection.
 5. Pallet unloading.
 
-The backend regression tests cover:
+The test was executed using Chromium against the running frontend and backend applications.
 
-- Technician load/unload persistence.
+**Backend Regression Test Coverage**
+
+The Django backend test command was:
+
+```bash
+python manage.py test warehouse -v 2
+```
+
+Two tests passed, covering:
+
+- Technician pallet loading and unloading persistence.
 - API-enforced technician and auditor permission boundaries.
 
-These results represent the recorded local verification and do not imply that every possible workflow has been tested.
-
+These results represent the tests actually executed during local verification. They do not imply that every possible application workflow or failure scenario has been tested.
 ## 11. Render Deployment
 
 The application is deployed through separate Render services.
