@@ -4,8 +4,8 @@ React + TypeScript UI for a 5×5 warehouse management assessment. It is paired w
 
 ## Submission status
 
-- UI repository: **not yet published** (create a public GitHub repository from this directory before submission).
-- API repository: **not yet published**; local setup is in the sibling [API README](../warehouse-api/README.md).
+- UI repository: [IIT-B Warehouse Management UI](https://github.com/Magicalmutezzzzz/IIT-B-warehouse-management-ui).
+- API repository: [IIT-B Warehouse Management API](https://github.com/Magicalmutezzzzz/IIT-B-warehouse-management-api); its [setup README](https://github.com/Magicalmutezzzzz/IIT-B-warehouse-management-api/blob/main/README.md) documents local API execution.
 - Hosted UI, API, and browser login URLs: **not deployed yet**. Do not submit placeholder URLs.
 - Demo usernames are `demo_admin`, `demo_auditor`, and `demo_technician`. Hosted passwords must be unique, disposable, 12–128 character values entered only in the submission form; they are intentionally not recorded here.
 
@@ -37,5 +37,5 @@ API regression verification has been run separately with `python manage.py test 
 
 All roles can view the floor and shuttle. Technicians/admins can load and unload; auditors/admins see the seven-day dashboard; only admins manage technician/auditor access. The UI polls floor/shuttle/dashboard data every four seconds, satisfying the five-second cross-session refresh expectation under normal conditions.
 
-See [DESIGN.md](./DESIGN.md) for workflow/data decisions and [AI_USAGE.md](./AI_USAGE.md) for the actual assisted-development record. Before submission, replace the status items above with verified public repository URLs, exact 40-character commit SHAs, verified deployed HTTPS URLs, and honestly recorded limitations.
+See [DESIGN.md](./DESIGN.md) for workflow/data decisions and [AI_USAGE.md](./AI_USAGE.md) for the actual assisted-development record. Before submission, add the final 40-character commit SHAs and verified deployed HTTPS URLs, and record any limitations honestly.
 
