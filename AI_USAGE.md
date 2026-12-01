@@ -94,9 +94,13 @@ A double-slash API request path was identified from backend logs and corrected t
 
 ## 4. Playwright Testing
 
-Playwright was selected for candidate-authored end-to-end browser testing.
+Playwright was used for candidate-authored end-to-end browser testing of the warehouse management application.
 
-The intended workflow covers:
+The test suite uses Chromium and executes against the already-running frontend and backend applications.
+
+### Test Workflow
+
+The executed Playwright test covered:
 
 1. Technician authentication.
 2. Pallet loading.
@@ -104,11 +108,30 @@ The intended workflow covers:
 4. Pallet inspection.
 5. Pallet unloading.
 
-The Playwright configuration includes Chromium execution, a noninteractive test command, and a full JSON reporter using `PLAYWRIGHT_JSON_OUTPUT_FILE`.
+### Test Configuration
 
-The backend and frontend are expected to be started before running the evaluation test suite. Playwright does not start competing application servers through its `webServer` configuration.
+The Playwright configuration includes:
 
-**Verification disclosure:** The Playwright workflow has not yet been independently rerun in the current development workspace. Therefore, its passing status is not independently confirmed by this verification record. Any previously recorded successful execution must be supported by its actual test output before being represented as a verified result.
+- Chromium browser execution.
+- A noninteractive test command.
+- A full JSON reporter.
+- Support for `PLAYWRIGHT_JSON_OUTPUT_FILE`.
+- No competing application servers started through Playwright's `webServer` configuration.
+
+### Actual Execution Results
+
+The Playwright test was successfully executed locally on **1 December 2026**.
+
+| Test Suite | Result |
+|---|---|
+| Playwright Chromium End-to-End | 1 test passed |
+| Django Warehouse API Regression Tests | 2 tests passed |
+
+The Playwright test successfully completed the technician login, loading, warehouse map update, pallet inspection, and unloading workflow.
+
+The Django regression tests verified technician loading/unloading persistence and backend-enforced technician/auditor permission boundaries.
+
+These results reflect the actual recorded local test execution. They should not be interpreted as proof that every possible application feature, role, or failure scenario has been tested.
 
 ## 5. Concrete Code Review and Corrections
 
